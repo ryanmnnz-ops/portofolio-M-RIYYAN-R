@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Lamaran Kerja — Muhamad Riyyan Romadhoni</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            maroon: {
+              50: '#fdf2f4',
+              100: '#fbe6e9',
+              200: '#f5c2c9',
+              600: '#8b1e2b',
+              700: '#721621',
+              800: '#5c111a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Aturan cetak agar dokumen siap disimpan sebagai PDF dari HP atau desktop */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border-color: #e5e7eb !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-maroon-100 selection:text-maroon-800">
+  <!-- Navigasi atas -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <a href="#top" class="font-semibold text-sm sm:text-base text-slate-900 truncate">
+        Muhamad Riyyan Romadhoni
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-sm text-slate-600">
+        <a href="#ringkasan" class="hover:text-maroon-700 transition">Ringkasan</a>
+        <a href="#pengalaman" class="hover:text-maroon-700 transition">Pengalaman</a>
+        <a href="#edit-cepat" class="hover:text-maroon-700 transition">Edit Cepat</a>
+        <a href="#kontak" class="hover:text-maroon-700 transition">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="exportStandaloneHtml()"
+          class="rounded-xl border border-maroon-200 bg-maroon-50 hover:bg-maroon-100 text-maroon-800 text-xs sm:text-sm font-medium px-3 py-2 transition"
+        >
+          Ekspor HTML
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs sm:text-sm font-medium px-3.5 py-2 transition"
+        >
+          Cetak / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+    <!-- Banner notifikasi pengganti alert() -->
+    <div
+      id="statusBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden no-print rounded-xl border border-maroon-200 bg-maroon-50 text-maroon-900 px-4 py-3 text-sm font-medium"
+    ></div>
+
+    <!-- Hero Section -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm print-card overflow-hidden">
+      <div class="h-2.5 bg-gradient-to-r from-maroon-800 via-maroon-700 to-rose-700"></div>
+      <div class="p-5 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-7 items-center">
+        <!-- Slot pas foto formal + upload galeri -->
+        <div class="md:col-span-4 flex flex-col items-center">
+          <div class="w-44 h-56 sm:w-48 sm:h-60 rounded-2xl overflow-hidden border-4 border-maroon-100 shadow-md bg-maroon-700 flex items-center justify-center relative">
+            <img
+              id="profilePhoto"
+              src=""
+              alt="Pas foto formal Muhamad Riyyan Romadhoni dengan jas hitam, dasi hitam, dan latar merah"
+              class="w-full h-full object-cover hidden"
+            />
+            <div id="photoPlaceholder" class="p-4 text-center text-white space-y-1.5">
+              <p class="text-xs uppercase tracking-wider text-maroon-100 font-semibold">Pas Foto Formal</p>
+              <p class="text-sm font-medium leading-snug">Belum ada foto terpilih</p>
+              <p class="text-[11px] text-maroon-100/90">Gunakan tombol di bawah agar tidak blank di HP</p>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2 no-print">
+            <label
+              for="photoInput"
+              class="cursor-pointer rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-medium px-3.5 py-2 transition"
+            >
+              Pilih Foto dari Galeri
+            </label>
+            <input
+              id="photoInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              onchange="handlePhotoUpload(event)"
+            />
+            <button
+              type="button"
+              onclick="resetPhoto()"
+              class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium px-3 py-2 transition"
+            >
+              Reset Foto
+            </button>
+          </div>
+        </div>
+
+        <!-- Identitas & tombol aksi -->
+        <div class="md:col-span-8 space-y-4 text-center md:text-left">
+          <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-maroon-50 text-maroon-700 border border-maroon-100">
+              Siap Bekerja
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+              Kota Serang, Banten
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+            Muhamad Riyyan Romadhoni
+          </h1>
+
+          <p class="text-sm sm:text-base font-medium text-maroon-700">
+            Lulusan SMA Negeri 3 Kota Serang (2026) • Pengalaman Asisten Guru
+          </p>
+
+          <p id="heroSummary" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Lulusan SMA Negeri 3 Kota Serang (2026) yang berdomisili di Kota Serang, Banten. Terbiasa bekerja teliti, komunikatif, dan disiplin melalui pengalaman sebagai asisten guru; siap berkontribusi di bidang ritel/frontliner, sales, quality control (QC), F&amp;B, maupun keamanan.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5 no-print">
+            <button
+              type="button"
+              onclick="copyCvSummary()"
+              class="rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 transition"
+            >
+              Salin CV / Ringkasan
+            </button>
+            <button
+              type="button"
+              onclick="copyApplicationDraft()"
+              class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 transition"
+            >
+              Salin Pesan Lamaran
+            </button>
+            <a
+              id="waAction"
+              href="https://wa.me/6281234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium px-4 py-2.5 transition"
+            >
+              WhatsApp
+            </a>
+            <a
+              id="emailAction"
+              href="mailto:riyyan.romadhoni@mail.com"
+              class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-medium px-4 py-2.5 transition"
+            >
+              Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan & Posisi Incaran -->
+    <section id="ringkasan" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-card space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Posisi Incaran &amp; Kesiapan</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Fleksibel untuk shift pagi, siang, malam, serta operasional lapangan/internal</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="rounded-xl bg-maroon-50/70 border border-maroon-100 px-3.5 py-3 text-center text-xs sm:text-sm font-semibold text-maroon-800">Ritel / Frontliner</div>
+        <div class="rounded-xl bg-maroon-50/70 border border-maroon-100 px-3.5 py-3 text-center text-xs sm:text-sm font-semibold text-maroon-800">Sales</div>
+        <div class="rounded-xl bg-maroon-50/70 border border-maroon-100 px-3.5 py-3 text-center text-xs sm:text-sm font-semibold text-maroon-800">Quality Control (QC)</div>
+        <div class="rounded-xl bg-maroon-50/70 border border-maroon-100 px-3.5 py-3 text-center text-xs sm:text-sm font-semibold text-maroon-800">F&amp;B</div>
+        <div class="rounded-xl bg-maroon-50/70 border border-maroon-100 px-3.5 py-3 text-center text-xs sm:text-sm font-semibold text-maroon-800 col-span-2 sm:col-span-1">Keamanan</div>
+      </div>
+
+      <div class="rounded-xl border border-amber-200 bg-amber-50/80 p-4 space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-wide text-amber-800">Catatan SIM C</p>
+        <p id="simDisplay" class="text-sm text-amber-950 leading-relaxed">
+          Saat ini belum memiliki SIM C; siap bekerja pada posisi yang tidak mewajibkan SIM C atau berdomisili dekat area kerja di Kota Serang.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pengalaman & Pendidikan -->
+    <section id="pengalaman" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-card space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Pengalaman Kerja</h2>
+        <div class="pl-4 border-l-2 border-maroon-700 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-semibold text-slate-900">Asisten Guru</h3>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-maroon-50 text-maroon-700">Pengalaman Utama</span>
+          </div>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+            <li>Mendampingi kegiatan belajar-mengajar serta menjaga ketertiban dan ketepatan waktu.</li>
+            <li>Berkomunikasi jelas dan ramah dengan siswa, wali murid, maupun sesama pengajar.</li>
+            <li>Terbiasa bekerja rapi, teliti dalam pencatatan harian, dan solid dalam tim.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-card space-y-3">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Pendidikan</h2>
+        <div class="space-y-1">
+          <p class="text-base font-semibold text-slate-900">SMA Negeri 3 Kota Serang</p>
+          <p class="text-sm font-medium text-maroon-700">Lulusan 2026</p>
+          <p class="text-sm text-slate-600">Kota Serang, Banten</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Edit Cepat (tersimpan di localStorage) -->
+    <section id="edit-cepat" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-card no-print space-y-5">
+      <div class="border-b border-slate-100 pb-3">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Edit Cepat Profil &amp; Kontak</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Perubahan otomatis tersimpan di penyimpanan lokal browser (localStorage)</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="waInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">WhatsApp</label>
+          <input
+            id="waInput"
+            type="text"
+            placeholder="0812-3456-7890"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700"
+          />
+        </div>
+        <div class="space-y-1.5">
+          <label for="emailInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Email</label>
+          <input
+            id="emailInput"
+            type="email"
+            placeholder="nama@email.com"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700"
+          />
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label for="summaryInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Ringkasan Diri</label>
+          <textarea
+            id="summaryInput"
+            rows="3"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700"
+          ></textarea>
+        </div>
+        <div class="sm:col-span-2 space-y-1.5">
+          <label for="simInput" class="block text-xs font-semibold uppercase tracking-wide text-slate-600">Catatan SIM C</label>
+          <input
+            id="simInput"
+            type="text"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon-700"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onclick="saveProfileData()"
+          class="rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-sm font-medium px-5 py-2.5 transition"
+        >
+          Simpan Perubahan
+        </button>
+        <button
+          type="button"
+          onclick="resetProfileData()"
+          class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium px-4 py-2.5 transition"
+        >
+          Kembalikan Default
+        </button>
+      </div>
+    </section>
+
+    <!-- Kontak & Ekspor Mandiri -->
+    <section id="kontak" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm print-card space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Kontak &amp; Unggah Hosting</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">Domisili</p>
+          <p class="font-semibold text-slate-900 mt-0.5">Kota Serang, Banten</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">WhatsApp</p>
+          <p id="waDisplay" class="font-semibold text-slate-900 mt-0.5">0812-3456-7890</p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs text-slate-500">Email</p>
+          <p id="emailDisplay" class="font-semibold text-slate-900 mt-0.5 break-all">riyyan.romadhoni@mail.com</p>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 no-print">
+        Tip publikasi: klik <strong>Ekspor HTML</strong> untuk mengunduh <code>portofolio-riyyan-mandiri.html</code> yang sudah menyematkan foto (data URL), lalu unggah ke Netlify Drop atau GitHub Pages agar bisa dibuka HRD dari tautan publik.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'riyyan_portfolio_v1';
+
+    const DEFAULT_DATA = {
+      wa: '0812-3456-7890',
+      email: 'riyyan.romadhoni@mail.com',
+      summary:
+        'Lulusan SMA Negeri 3 Kota Serang (2026) yang berdomisili di Kota Serang, Banten. Terbiasa bekerja teliti, komunikatif, dan disiplin melalui pengalaman sebagai asisten guru; siap berkontribusi di bidang ritel/frontliner, sales, quality control (QC), F&B, maupun keamanan.',
+      sim:
+        'Saat ini belum memiliki SIM C; siap bekerja pada posisi yang tidak mewajibkan SIM C atau berdomisili dekat area kerja di Kota Serang.',
+      photoDataUrl: ''
+    };
+
+    function showBanner(msg) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__bannerTimer);
+      window.__bannerTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_DATA, ...JSON.parse(raw) } : { ...DEFAULT_DATA };
+      } catch (err) {
+        return { ...DEFAULT_DATA };
+      }
+    }
+
+    function persistData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        return true;
+      } catch (err) {
+        showBanner('Penyimpanan penuh: coba pilih foto dengan ukuran lebih kecil.');
+        return false;
+      }
+    }
+
+    function renderPhoto(dataUrl) {
+      const img = document.getElementById('profilePhoto');
+      const placeholder = document.getElementById('photoPlaceholder');
+      if (dataUrl && dataUrl.startsWith('data:image/')) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function applyDataToUI(data) {
+      document.getElementById('waInput').value = data.wa;
+      document.getElementById('emailInput').value = data.email;
+      document.getElementById('summaryInput').value = data.summary;
+      document.getElementById('simInput').value = data.sim;
+
+      document.getElementById('heroSummary').textContent = data.summary;
+      document.getElementById('simDisplay').textContent = data.sim;
+      document.getElementById('waDisplay').textContent = data.wa || '-';
+      document.getElementById('emailDisplay').textContent = data.email || '-';
+
+      const digits = (data.wa || '').replace(/\D/g, '');
+      const waIntl = digits.startsWith('0') ? '62' + digits.slice(1) : (digits || '6281234567890');
+      document.getElementById('waAction').href = `https://wa.me/${waIntl}`;
+      document.getElementById('emailAction').href = `mailto:${data.email || 'riyyan.romadhoni@mail.com'}`;
+
+      renderPhoto(data.photoDataUrl);
+    }
+
+    // Mengompres ringan gambar ke JPEG base64 agar aman di localStorage dan file ekspor
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxW = 720;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const current = loadData();
+          current.photoDataUrl = dataUrl;
+          if (persistData(current)) {
+            renderPhoto(dataUrl);
+            showBanner('Foto berhasil disimpan ke browser (tidak akan blank saat dibuka ulang).');
+          }
+        };
+        img.onerror = function () {
+          showBanner('File gambar tidak dapat dibaca.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetPhoto() {
+      const current = loadData();
+      current.photoDataUrl = '';
+      persistData(current);
+      document.getElementById('photoInput').value = '';
+      renderPhoto('');
+      showBanner('Foto direset.');
+    }
+
+    function saveProfileData() {
+      const current = loadData();
+      const updated = {
+        ...current,
+        wa: document.getElementById('waInput').value.trim() || DEFAULT_DATA.wa,
+        email: document.getElementById('emailInput').value.trim() || DEFAULT_DATA.email,
+        summary: document.getElementById('summaryInput').value.trim() || DEFAULT_DATA.summary,
+        sim: document.getElementById('simInput').value.trim() || DEFAULT_DATA.sim
+      };
+      if (persistData(updated)) {
+        applyDataToUI(updated);
+        showBanner('Perubahan profil dan kontak tersimpan.');
+      }
+    }
+
+    function resetProfileData() {
+      persistData({ ...DEFAULT_DATA });
+      applyDataToUI({ ...DEFAULT_DATA });
+      showBanner('Data dikembalikan ke pengaturan awal.');
+    }
+
+    function copyToClipboard(text, successMessage) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        showBanner(ok ? successMessage : 'Gagal menyalin teks.');
+      } catch (err) {
+        showBanner('Gagal menyalin teks.');
+      }
+    }
+
+    function copyCvSummary() {
+      const data = loadData();
+      const cvText = [
+        'CV SINGKAT — MUHAMAD RIYYAN ROMADHONI',
+        'Domisili: Kota Serang, Banten',
+        'Pendidikan: SMA Negeri 3 Kota Serang (Lulusan 2026)',
+        'Pengalaman: Asisten Guru (komunikasi, kedisiplinan, kerja sama tim)',
+        'Posisi Incaran: Ritel/Frontliner, Sales, Quality Control (QC), F&B, Keamanan',
+        `Ringkasan: ${data.summary}`,
+        `Catatan SIM C: ${data.sim}`,
+        `Kontak: WA ${data.wa} | Email ${data.email}`
+      ].join('\n');
+      copyToClipboard(cvText, 'CV singkat berhasil disalin.');
+    }
+
+    function copyApplicationDraft() {
+      const data = loadData();
+      const draft =
+        `Yth. Tim Rekrutmen,\nSaya Muhamad Riyyan Romadhoni, lulusan SMA Negeri 3 Kota Serang (2026) dengan pengalaman asisten guru, berdomisili di Kota Serang. Saya siap melamar posisi ritel/frontliner, sales, QC, F&B, maupun keamanan. Kontak: ${data.wa} / ${data.email}. Terima kasih.`;
+      copyToClipboard(draft, 'Pesan lamaran berhasil disalin.');
+    }
+
+    // Mengekspor 1 file HTML mandiri dengan data URL foto tertanam agar siap diunggah ke Netlify Drop / GitHub Pages
+    function exportStandaloneHtml() {
+      try {
+        const data = loadData();
+        const clone = document.documentElement.cloneNode(true);
+        const cloneImg = clone.querySelector('#profilePhoto');
+        const clonePlaceholder = clone.querySelector('#photoPlaceholder');
+
+        if (data.photoDataUrl && cloneImg && clonePlaceholder) {
+          cloneImg.setAttribute('src', data.photoDataUrl);
+          cloneImg.classList.remove('hidden');
+          clonePlaceholder.classList.add('hidden');
+        }
+
+        const embedScript = clone.querySelector('script:last-of-type');
+        if (embedScript) {
+          embedScript.textContent =
+            `window.__EMBEDDED_DATA__ = ${JSON.stringify(data)};\n` +
+            embedScript.textContent.replace(
+              'const raw = localStorage.getItem(STORAGE_KEY);',
+              'const raw = localStorage.getItem(STORAGE_KEY) || JSON.stringify(window.__EMBEDDED_DATA__ || {});'
+            );
+        }
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'portofolio-riyyan-mandiri.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showBanner('File portofolio-riyyan-mandiri.html berhasil diunduh.');
+      } catch (err) {
+        showBanner('Gagal mengekspor file HTML.');
+      }
+    }
+
+    // Inisialisasi saat halaman dimuat
+    applyDataToUI(loadData());
+  </script>
+</body>
+</html>
